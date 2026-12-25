@@ -1,0 +1,4 @@
+Changes since 1.1.10:
+
+	- 🔇 Remove debug output from the console
+	- ⬆️ Use the Python 3.8+ plugin host on Sublime Text 4

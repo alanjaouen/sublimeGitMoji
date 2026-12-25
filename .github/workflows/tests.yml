@@ -1,0 +1,31 @@
+name: tests
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  sublime-text:
+    name: Sublime Text ${{ matrix.st-version }} on ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: ubuntu-latest, st-version: 3 }
+          - { os: ubuntu-latest, st-version: 4 }
+          - { os: windows-latest, st-version: 4 }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: SublimeText/UnitTesting/actions/setup@v1
+        with:
+          package-name: Gitmoji
+          sublime-text-version: ${{ matrix.st-version }}
+      - uses: SublimeText/UnitTesting/actions/run-tests@v1
+        with:
+          package-name: Gitmoji
