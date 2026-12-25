@@ -1,0 +1,4 @@
+Changes since 1.1.11:
+
+	- ♻️ Load the plugin from a single file
+	- 🔥 Remove a missing changelog entry
