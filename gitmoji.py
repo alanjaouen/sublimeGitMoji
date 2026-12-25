@@ -15,7 +15,6 @@ class SelectGitmojiGlobalCommand(sublime_plugin.TextCommand):
         setting = sublimeGitMojiSettings()
         default_data = parse_json()
         custom_data = setting.get(key='custom_gitmojis', default=[])
-        print(custom_data)
         data = default_data + custom_data
         data = [[emoji[self.to_insert], emoji['description'], self.presentation.format(
             emoji[self.to_insert], emoji['description'])] for emoji in data]

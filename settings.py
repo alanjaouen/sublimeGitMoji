@@ -11,7 +11,6 @@ class sublimeGitMojiSettings:
         window = sublime.active_window()
         view = window.active_view()
         project_sublimeGitMoji_settings = view.settings().get("SublimeGitMoji", {}) or {}
-        print(project_sublimeGitMoji_settings.keys)
         if key in project_sublimeGitMoji_settings:
             return project_sublimeGitMoji_settings[key]
 
